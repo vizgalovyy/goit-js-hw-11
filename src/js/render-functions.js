@@ -4,6 +4,7 @@ import 'glightbox/dist/css/glightbox.min.css';
 const lightbox = GLightbox({
   selector: '.gallery a',
   captionDelay: 250,
+  loop: true,
 });
 
 const gallery = document.querySelector('.gallery');
