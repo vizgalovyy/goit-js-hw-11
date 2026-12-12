@@ -8,17 +8,23 @@ import {
   hideLoader,
 } from './js/render-functions';
 
-const searchBtn = document.querySelector('.form button');
-searchBtn.addEventListener('submit', () => {
-  const query = 'cat';
+const form = document.querySelector('.form');
+form.addEventListener('submit', event => {
+  event.preventDefault();
+
+  const formData = new FormData(event.target);
+  const query = formData.get('search-text');
+
   getImagesByQuery(query)
     .then(response => {
-      console.log(createGallery(response));
+      createGallery(response.data.hits);
     })
-    .catch(error => {
-      console.log(error);
-      /* return alert(
-        'Sorry, there are no images matching your search query. Please try again!' 
-      ); */
+    .catch(() => {
+      iziToast.error({
+        title: 'Error',
+        message:
+          'Sorry, there are no images matching your search query. Please try again!',
+      });
     });
+  form.reset();
 });
